@@ -74,3 +74,18 @@ The Prefix key is **ctrl+b**
   > tmux kill-session -t session_name
 
 > tmux custom config can be done by creating ~/.tmux.conf file
+
+* To add scrolling in a pane 
+  > prefix + [
+  >
+  > It will take to copy mode and you can use arrow key to go up and down 
+  >
+  > To exit from copy mode press q
+
+
+*  Enable mouse mode in tmux
+  > Prefix + : set mouse on 
+  > 
+  > try clicking or resizing now and scroll
+
+
