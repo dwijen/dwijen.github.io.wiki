@@ -108,4 +108,16 @@ The Prefix key is **ctrl+b**
 
 
 #### Pair Programming 
+* ssh to a same server . I call it terminal 1 and terminal 2.
+* After that, from terminal 1 create a tmux session
+    * tmux new-session -s pair
+    > It will launch a tmux session
+* Now from terminal 2 
+   * execute tmux ls 
+   * You will see the pair session 
+   * execute tmux attach -t pair
+
+* That's it. Now both are shared and both will be seeing the same screen
+
+
 
