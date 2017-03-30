@@ -96,3 +96,4 @@ The Prefix key is **ctrl+b**
    tmux new-window -t $SESSION:1 'window_name'
    ```
 
+   > Execute the above script like : sh script.sh , it will create a session name **dev** with two windows 
