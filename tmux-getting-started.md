@@ -49,3 +49,11 @@ The Prefix key is **ctrl+b**
 
 * To rename the session name from terminal
   > tmux rename-session -t old_name new_name
+
+* Create a new tmux sesion with name
+  > tmux new -s session_name
+
+* If you have multiple windows in a session. You want to zoom a particular window.
+   > Go to the windows and press ** prefix +z**
+   >
+   > To zoom out press ** prefix + z** again
