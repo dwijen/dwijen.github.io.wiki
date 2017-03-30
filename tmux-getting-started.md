@@ -84,8 +84,15 @@ The Prefix key is **ctrl+b**
 
 
 *  Enable mouse mode in tmux
-  > Prefix + : set mouse on 
-  > 
-  > try clicking or resizing now and scroll
+    > Prefix + : set mouse on 
+    > 
+    > try clicking or resizing now and scroll
 
+
+* You can create a tmux script also 
+   ```shell
+   SESSION=dev
+   tmux new-session **-d** -s $SESSION
+   tmux new-window -t $SESSION:1 'window_name'
+   ```
 
