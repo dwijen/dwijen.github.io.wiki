@@ -56,4 +56,16 @@ The Prefix key is **ctrl+b**
 * If you have multiple windows in a session. You want to zoom a particular window.
    > Go to the windows and press **prefix +z**
    >
-   > To zoom out press **prefix + z** again
+   > To zoom back out press **prefix + z** again
+
+* To resize the pane 
+  > prefix: resize pane -D 30 (Down by 30 pixel)
+  > 
+  > prefix: resize pane -U 30 (Up by 30 pixel) 
+  >
+  > Similarly can use Left(-L) and right(-R)
+
+* To kill a tmux session 
+  > tmux kill-session -t session_name
+
+> tmux custom config can be done by creating ~/.tmux.conf file
