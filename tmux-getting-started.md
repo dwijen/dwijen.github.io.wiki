@@ -120,4 +120,5 @@ The Prefix key is **ctrl+b**
 * That's it. Now both are shared and both will be seeing the same screen
 
 
-
+## TODO
+Copy Paste in TMUX
