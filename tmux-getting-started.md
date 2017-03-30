@@ -89,14 +89,15 @@ The Prefix key is **ctrl+b**
     > try clicking or resizing now and scroll
 
 
-* You can create a tmux script also 
+#### You can create a tmux script also 
    ```shell
    SESSION=dev
    tmux new-session -d -s $SESSION
-   tmux new-window -t $SESSION:1 'window_name'
+   tmux new-window -t $SESSION:1 -n 'window_name'
    tmux select-window -t $SESSION:1
    tmux split-window -h 
    tmux send-keys 'cd/example/react; python -m SimpleHTTPServer' C-m 
+   tmux attach -t $SESSION
    ```
 
    > Execute the above script like : sh script.sh , it will create a session name **dev** with two windows 
@@ -104,3 +105,7 @@ The Prefix key is **ctrl+b**
    > It will split the window
    > 
    > Also run the command to execute SimpleHttpServer. The C-m represents enter key
+
+
+#### Pair Programming 
+
