@@ -8,9 +8,6 @@ The Prefix key is **ctrl+b**
 *  To create another session from tmux session 
    > prefix + c
 
-* To rename the session from tmux 
-  > prefix + 
-
 * To  exit from a session 
    > ctrl + d
 
@@ -30,5 +27,25 @@ The Prefix key is **ctrl+b**
 * To list down all the windows in a tmux session 
    > prefix + w
 
+* To list down all the session in a tmux session 
+   > prefix + s
+
 * To list down all key shortcut
   > prefix + ?
+
+* To detach a session and run in background
+  > prefix + d
+
+* To attach to a session name top 
+   > $ tmux attach -t top
+
+* To show list of tmux session 
+   > $ tmux ls
+
+* To rename the session name from tmux session
+  > prefix + $
+  >
+  > After that enter the new session name 
+
+* To rename the session name from terminal
+  > tmux rename-session -t old_name new_name
