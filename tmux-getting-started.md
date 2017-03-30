@@ -24,6 +24,11 @@ The Prefix key is **ctrl+b**
   >
   > prefix + p
 
+* To go to a pan 
+  > prefix + <pane_number>
+  >
+  > prefix +3 will take to pane 3 in the same window
+
 * To list down all the windows in a tmux session 
    > prefix + w
 
