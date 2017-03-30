@@ -16,6 +16,7 @@ The Prefix key is **ctrl+b**
 
 * To split a tmux session in mutiple pane
   > prefix + % 
+  >
   > prefix + "
 
 * Navigate between panes
@@ -23,6 +24,7 @@ The Prefix key is **ctrl+b**
 
 * To go to next or previous tmux terminal in the same session 
   > prefix + n 
+  >
   > prefix + p
 
 * To list down all the windows in a tmux session 
