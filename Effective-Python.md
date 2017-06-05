@@ -313,12 +313,38 @@ generator expressions are stateful, so you must be careful not to use them more 
 
 > **Things to Remember**
 
-
-*List comprehensions can cause problems for large inputs by using too much
+* List comprehensions can cause problems for large inputs by using too much
 memory.
-
-*Generator expressions avoid memory issues by producing outputs one at a time as
+* Generator expressions avoid memory issues by producing outputs one at a time as
 an iterator.
 * Generator expressions can be composed by passing the iterator from one generator
 expression into the for subexpression of another.
 Generator expressions execute very quickly when chained together.
+
+#### 9. Prefer enumerate Over range
+
+Python provides the enumerate built-in function for addressing this situation.
+enumerate wraps any iterator with a lazy generator. This generator yields pairs of the
+loop index and the next value from the iterator. The resulting code is much clearer.
+```python
+for i, flavor in enumerate(flavor_list):
+print(‘%d: %s’ % (i + 1, flavor))
+>>>
+1: vanilla
+2: chocolate
+3: pecan
+4: strawberry
+```
+
+You can make this even shorter by specifying the number from which enumerate
+should begin counting (1 in this case).
+```python
+for i, flavor in enumerate(flavor_list, 1):
+print(‘%d: %s’ % (i, flavor))
+```
+> **Things to Remember**
+*enumerate provides concise syntax for looping over an iterator and getting the
+index of each item from the iterator as you go.
+*Prefer enumerate instead of looping over a range and indexing into a sequence.
+*You can supply a second parameter to enumerate to specify the number from
+which to begin counting (zero is the default).
