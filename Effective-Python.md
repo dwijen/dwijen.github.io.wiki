@@ -71,6 +71,7 @@ complex expressions get you into a mess like this.
 #### 5. Know How to Slice Sequences
 Slicing can be extended to any Python class that implements the __getitem__ and __setitem__ special methods.
 The basic form of the slicing syntax is somelist[start:end], where start is inclusive and end is exclusive.
+```python
 a = [‘a’, ‘b’, ‘c’, ‘d’, ‘e’, ‘f’, ‘g’, ‘h’]
 
 print(‘First four:’, a[:4])
@@ -80,12 +81,18 @@ print(‘Middle two:’, a[3:-3])
 First four: [‘a’, ‘b’, ‘c’, ‘d’]
 Last four: [‘e’, ‘f’, ‘g’, ‘h’]
 Middle two: [‘d’, ‘e’]
+```
+
 When slicing from the start of a list, you should leave out the zero index to reduce visual
 noise.
+
 assert a[:5] == a[0:5]
+
 When slicing to the end of a list, you should leave out the final index because it’s
 redundant.
+
 assert a[5:] == a[5:len(a)]
+
 Using negative numbers for slicing is helpful for doing offsets relative to the end of a list.
 All of these forms of slicing would be clear to a new reader of your code. There are no
 surprises, and I encourage you to use these variations.
@@ -110,7 +117,8 @@ In contrast, accessing the same index directly causes an exception.
 a[20]
 >>>
 IndexError: list index out of range
-```python
+```
+
 > **Note**
 > Beware that indexing a list by a negative variable is one of the few situations in
 which you can get surprising results from slicing. For example, the expression
