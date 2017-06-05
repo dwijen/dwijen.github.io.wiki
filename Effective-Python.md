@@ -72,6 +72,7 @@ complex expressions get you into a mess like this.
 Slicing can be extended to any Python class that implements the __getitem__ and __setitem__ special methods.
 The basic form of the slicing syntax is somelist[start:end], where start is inclusive and end is exclusive.
 a = [‘a’, ‘b’, ‘c’, ‘d’, ‘e’, ‘f’, ‘g’, ‘h’]
+
 print(‘First four:’, a[:4])
 print(‘Last four: ‘, a[-4:])
 print(‘Middle two:’, a[3:-3])
@@ -88,7 +89,7 @@ assert a[5:] == a[5:len(a)]
 Using negative numbers for slicing is helpful for doing offsets relative to the end of a list.
 All of these forms of slicing would be clear to a new reader of your code. There are no
 surprises, and I encourage you to use these variations.
-Click here to view code image
+```python
 a[:] # [‘a’, ‘b’, ‘c’, ‘d’, ‘e’, ‘f’, ‘g’, ‘h’]
 a[:5] # [‘a’, ‘b’, ‘c’, ‘d’, ‘e’]
 a[:-1] # [‘a’, ‘b’, ‘c’, ‘d’, ‘e’, ‘f’, ‘g’]
@@ -97,19 +98,20 @@ a[-3:] # [‘f’, ‘g’, ‘h’]
 a[2:5] # [‘c’, ‘d’, ‘e’]
 a[2:-1] # [‘c’, ‘d’, ‘e’, ‘f’, ‘g’]
 a[-3:-1] # [‘f’, ‘g’]
+```
 Slicing deals properly with start and end indexes that are beyond the boundaries of the
 list. That makes it easy for your code to establish a maximum length to consider for an
 input sequence.
+```python
 first_twenty_items = a[:20]
 last_twenty_items = a[-20:]
 In contrast, accessing the same index directly causes an exception.
-```python
+
 a[20]
 >>>
 IndexError: list index out of range
-Note
-```
-
+```python
+> **Note**
 > Beware that indexing a list by a negative variable is one of the few situations in
 which you can get surprising results from slicing. For example, the expression
 somelist[-n:] will work fine when n is greater than one (e.g.,
