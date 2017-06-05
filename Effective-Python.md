@@ -211,4 +211,35 @@ because they don’t require extra lambda expressions.
 map doesn’t support without help from filter.
 * Dictionaries and sets also support comprehension expressions.
 
-#### 7.
+#### 7.Avoid More Than Two Expressions in List Comprehensions
+
+List comprehensions also support multiple levels of looping. For example, say
+you want to simplify a matrix (a list containing other lists) into one flat list of all cells.
+Here, I do this with a list comprehension by including two for expressions. These
+expressions run in the order provided from left to right.
+
+```python
+matrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+flat = [x for row in matrix for x in row]
+print(flat)
+>>>
+[1, 2, 3, 4, 5, 6, 7, 8, 9]
+```
+The example above is simple, readable, and a reasonable usage of multiple loops.
+
+For example, say you want to square the value in each cell of a two-dimensional matrix.
+This expression is noisier because of the extra [] characters, but it’s still easy to read.
+```python
+squared = [[x**2 for x in row] for row in matrix]
+print(squared)
+>>>
+[[1, 4, 9], [16, 25, 36], [49, 64, 81]]
+```
+If this expression included another loop, the the list comprehension would get so long that
+you’d have to split it over multiple lines. This is not recommended. Use normal loop instead.
+
+** The rule of thumb is to avoid using more than two expressions in a list comprehension.
+This could be two conditions, two loops, or one condition and one loop. As soon as it gets
+more complicated than that, you should use normal if and for statements and write a
+helper function**
+
