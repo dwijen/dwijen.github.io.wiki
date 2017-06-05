@@ -312,8 +312,11 @@ expressions are the best tool for the job. The only gotcha is that the iterators
 generator expressions are stateful, so you must be careful not to use them more than once
 
 > **Things to Remember**
+
+
 *List comprehensions can cause problems for large inputs by using too much
 memory.
+
 *Generator expressions avoid memory issues by producing outputs one at a time as
 an iterator.
 * Generator expressions can be composed by passing the iterator from one generator
