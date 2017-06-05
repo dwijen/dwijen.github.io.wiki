@@ -5,10 +5,10 @@
 len(somelist) == 0). Use if not somelist and assume empty values
 implicitly evaluate to False.
 
-#### 1. The same thing goes for non-empty values (like [1] or 'hi'). The statement if
+#### 2. The same thing goes for non-empty values (like [1] or 'hi'). The statement if
 somelist is implicitly True for non-empty values.
 
-#### 1. Say you want to write some random binary data to a file. In Python 2, this
+#### 3. Say you want to write some random binary data to a file. In Python 2, this
 works. In Python 3, this breaks.
 
 ```python
@@ -28,7 +28,7 @@ binary mode ('wb') instead of write character mode ('w'). Here, I use open in a 
 that works correctly in Python 2 and Python 3
 
 
-#### 1. Write Helper Functions Instead of Complex Expressions
+#### 4. Write Helper Functions Instead of Complex Expressions
 Python 2.5 added if/else conditional—or ternary—expressions to make cases like this
 clearer while keeping the code short.
 ```python
@@ -67,3 +67,68 @@ As soon as your expressions get complicated, it’s time to consider splitting t
 smaller pieces and moving logic into helper functions. What you gain in readability
 always outweighs what brevity may have afforded you. Don’t let Python’s pithy syntax for
 complex expressions get you into a mess like this.
+
+#### 5. Know How to Slice Sequences
+Slicing can be extended to any Python class that implements the __getitem__ and __setitem__ special methods.
+The basic form of the slicing syntax is somelist[start:end], where start is inclusive and end is exclusive.
+a = [‘a’, ‘b’, ‘c’, ‘d’, ‘e’, ‘f’, ‘g’, ‘h’]
+print(‘First four:’, a[:4])
+print(‘Last four: ‘, a[-4:])
+print(‘Middle two:’, a[3:-3])
+>>>
+First four: [‘a’, ‘b’, ‘c’, ‘d’]
+Last four: [‘e’, ‘f’, ‘g’, ‘h’]
+Middle two: [‘d’, ‘e’]
+When slicing from the start of a list, you should leave out the zero index to reduce visual
+noise.
+assert a[:5] == a[0:5]
+When slicing to the end of a list, you should leave out the final index because it’s
+redundant.
+assert a[5:] == a[5:len(a)]
+Using negative numbers for slicing is helpful for doing offsets relative to the end of a list.
+All of these forms of slicing would be clear to a new reader of your code. There are no
+surprises, and I encourage you to use these variations.
+Click here to view code image
+a[:] # [‘a’, ‘b’, ‘c’, ‘d’, ‘e’, ‘f’, ‘g’, ‘h’]
+a[:5] # [‘a’, ‘b’, ‘c’, ‘d’, ‘e’]
+a[:-1] # [‘a’, ‘b’, ‘c’, ‘d’, ‘e’, ‘f’, ‘g’]
+a[4:] # [‘e’, ‘f’, ‘g’, ‘h’]
+a[-3:] # [‘f’, ‘g’, ‘h’]
+a[2:5] # [‘c’, ‘d’, ‘e’]
+a[2:-1] # [‘c’, ‘d’, ‘e’, ‘f’, ‘g’]
+a[-3:-1] # [‘f’, ‘g’]
+Slicing deals properly with start and end indexes that are beyond the boundaries of the
+list. That makes it easy for your code to establish a maximum length to consider for an
+input sequence.
+first_twenty_items = a[:20]
+last_twenty_items = a[-20:]
+In contrast, accessing the same index directly causes an exception.
+```python
+a[20]
+>>>
+IndexError: list index out of range
+Note
+```
+
+> Beware that indexing a list by a negative variable is one of the few situations in
+which you can get surprising results from slicing. For example, the expression
+somelist[-n:] will work fine when n is greater than one (e.g.,
+somelist[-3:]). **However, when n is zero, the expression somelist[-0:]
+will result in a copy of the original list.**
+
+
+**The result of slicing a list is a whole new list. References to the objects from the original
+list are maintained. Modifying the result of slicing won’t affect the original list.**
+```python
+b = a[4:]
+print(‘Before: ’, b)
+b[1] = 99
+print(‘After: ’, b)
+print(‘No change:’, a)
+>>>
+Before: [‘e’, ‘f’, ‘g’, ‘h’]
+After: [‘e’, 99, ‘g’, ‘h’]
+No change: [‘a’, ‘b’, ‘c’, ‘d’, ‘e’, ‘f’, ‘g’, ‘h’]
+```
+
+#### 6.
