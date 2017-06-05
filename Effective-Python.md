@@ -1,14 +1,14 @@
 ## Effective Python
 
 
-####1. Don’t check for empty values (like [] or '') by checking the length (if
+#### 1. Don’t check for empty values (like [] or '') by checking the length (if
 len(somelist) == 0). Use if not somelist and assume empty values
 implicitly evaluate to False.
 
-####1. The same thing goes for non-empty values (like [1] or 'hi'). The statement if
+#### 1. The same thing goes for non-empty values (like [1] or 'hi'). The statement if
 somelist is implicitly True for non-empty values.
 
-####1. Say you want to write some random binary data to a file. In Python 2, this
+#### 1. Say you want to write some random binary data to a file. In Python 2, this
 works. In Python 3, this breaks.
 
 ```python
@@ -51,12 +51,12 @@ Writing a helper function is the way to go, especially if you need to use this l
 repeatedly.
 ```python
 def get_first_int(values, key, default=0):
-found = values.get(key, [”])
-if found[0]:
-found = int(found[0])
-else:
-found = default
-return found
+    found = values.get(key, [”])
+    if found[0]:
+        found = int(found[0])
+    else:
+        found = default
+    return found
 ```
 The calling code is much clearer than the complex expression using or and the two-line
 version using the if/else expression.
