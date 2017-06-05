@@ -140,5 +140,15 @@ Before: [‘e’, ‘f’, ‘g’, ‘h’]
 After: [‘e’, 99, ‘g’, ‘h’]
 No change: [‘a’, ‘b’, ‘c’, ‘d’, ‘e’, ‘f’, ‘g’, ‘h’]
 ```
+* Avoid being verbose: Don’t supply 0 for the start index or the length of the
+sequence for the end index.
+
+* Slicing is forgiving of start or end indexes that are out of bounds, making it easy
+to express slices on the front or back boundaries of a sequence (like a[:20] or
+a[-20:]).
+
+* Assigning to a list slice will replace that range in the original sequence with
+what’s referenced even if their lengths are different.
+
 
 #### 6.
