@@ -343,8 +343,12 @@ for i, flavor in enumerate(flavor_list, 1):
 print(‘%d: %s’ % (i, flavor))
 ```
 > **Things to Remember**
-*enumerate provides concise syntax for looping over an iterator and getting the
+
+
+* enumerate provides concise syntax for looping over an iterator and getting the
 index of each item from the iterator as you go.
-*Prefer enumerate instead of looping over a range and indexing into a sequence.
-*You can supply a second parameter to enumerate to specify the number from
+* Prefer enumerate instead of looping over a range and indexing into a sequence.
+* You can supply a second parameter to enumerate to specify the number from
 which to begin counting (zero is the default).
+
+#### 
